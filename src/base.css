@@ -54,6 +54,30 @@
 * {
   box-sizing: border-box;
 }
+.button-primary {
+  color: #090c10;
+  background-color: #c5ff3d;
+  transition:
+    color 220ms ease,
+    background-color 220ms ease;
+}
+.button-primary:hover,
+.button-primary:focus-visible {
+  color: #f1f5f7;
+  background-color: #090c10;
+}
+.button-dark {
+  color: #f1f5f7;
+  background-color: #090c10;
+  transition:
+    color 220ms ease,
+    background-color 220ms ease;
+}
+.button-dark:hover,
+.button-dark:focus-visible {
+  color: #090c10;
+  background-color: #c5ff3d;
+}
 html {
   scroll-behavior: smooth;
 }

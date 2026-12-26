@@ -181,7 +181,6 @@ function ProjectCard({ project }: { project: LandingProject }) {
             }
             variant="default"
             size="lg"
-            hoverEffect="fill"
             className="mt-3 h-11 min-w-0 justify-between gap-2 rounded-full px-4 text-sm"
           >
             {project.href ? `Visitar ${project.name}` : 'Conversar sobre o projeto'}

@@ -4,6 +4,7 @@ import { AnimatedLinkButton } from '@/components/patterns/animated-link-button'
 import { PublicSiteFooter } from '@/components/navigation/public-site-footer'
 import { PublicSiteHeader } from '@/components/navigation/public-site-header'
 import { Button } from '@/components/ui/button'
+import { usePageMetadata } from '@/lib/use-page-metadata'
 import { experience } from '../content/about-content'
 
 const specialties = [
@@ -25,6 +26,12 @@ const specialties = [
 ]
 
 export function AboutPage() {
+  usePageMetadata({
+    title: 'Sobre Gustavo | Product builder, UX e produtos digitais',
+    description:
+      'Conheça o trabalho de Gustavo: estratégia de produto, UX, design systems e desenvolvimento frontend para produtos digitais.',
+    canonical: 'https://gcode.dev.br/about',
+  })
   const reduceMotion = useReducedMotion()
   return (
     <main className="min-h-dvh text-foreground">
@@ -57,7 +64,6 @@ export function AboutPage() {
             <Button
               type="button"
               variant="outline"
-              hoverEffect="fill"
               onClick={() => window.print()}
               className="group inline-flex min-h-12 items-center gap-2 rounded-xl px-4 text-sm font-semibold print:hidden"
             >

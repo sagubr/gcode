@@ -1,15 +1,59 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { ArrowDown, ArrowUpRight, Check } from 'lucide-react'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { PublicSiteFooter } from '@/components/navigation/public-site-footer'
 import { PublicSiteHeader } from '@/components/navigation/public-site-header'
 import { AnimatedLinkButton } from '@/components/patterns/animated-link-button'
-import SplitFlapText from '@/components/motion/split-flap-text'
 import { principles, projects } from '../content/landing-content'
 import { AboutSection } from '../components/about-section'
 import { ContactSection } from '../components/contact-section'
 import { LandingIllustration } from '../components/landing-illustrations'
 import { ProjectsSection } from '../components/projects-section'
 import { JournalSection } from '../components/journal-section'
+
+const manifestoLines = [
+  'Problemas reais pedem produtos bem pensados.',
+  'Da ideia inicial à experiência final.',
+  'Produto, design e código no mesmo processo.',
+] as const
+
+function ManifestoBanner() {
+  const [activeLine, setActiveLine] = useState(0)
+  const reduceMotion = useReducedMotion()
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setActiveLine((current) => (current + 1) % manifestoLines.length)
+    }, 4200)
+    return () => window.clearInterval(timer)
+  }, [])
+
+  return (
+    <section aria-label="Manifesto do estúdio" className="border-y border-border bg-card/65">
+      <div className="mx-auto flex min-h-28 max-w-7xl flex-col items-center justify-center gap-2 px-4 py-6 text-center sm:min-h-32 sm:px-8">
+        <p className="flex items-center gap-2 font-mono text-[10px] font-bold tracking-[0.16em] text-(--leaf) uppercase">
+          <span aria-hidden="true" className="size-1.5 rounded-full bg-(--coral)" />
+          Do rascunho ao produto
+        </p>
+        <div className="relative grid min-h-9 place-items-center sm:min-h-11">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.p
+              key={activeLine}
+              aria-live="off"
+              initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
+              transition={{ duration: 0.24, ease: 'easeOut' }}
+              className="font-heading text-[clamp(1.1rem,2.6vw,1.9rem)] font-semibold tracking-[-0.035em] text-foreground text-balance"
+            >
+              {manifestoLines[activeLine]}
+            </motion.p>
+          </AnimatePresence>
+        </div>
+      </div>
+    </section>
+  )
+}
 
 export function LandingPage() {
   useEffect(() => {
@@ -58,8 +102,8 @@ export function LandingPage() {
                 </AnimatedLinkButton>
                 <AnimatedLinkButton
                   href="/about"
-                  tone="custom"
-                  className="group/button min-h-12 rounded-xl border border-white/20 bg-[#151c22] px-4 text-sm font-semibold text-white shadow-none hover:border-(--leaf)/60 hover:bg-[#1b252b]"
+                  tone="dark"
+                  className="group/button min-h-12 rounded-xl border border-white/20 px-4 text-sm shadow-none hover:border-(--leaf)/60"
                 >
                   Meu perfil profissional{' '}
                   <ArrowUpRight
@@ -78,26 +122,7 @@ export function LandingPage() {
             <LandingIllustration />
           </div>
         </section>
-        <section aria-label="Manifesto do estúdio" className="overflow-hidden border-y border-border bg-card/65">
-          <div className="mx-auto max-w-7xl overflow-x-auto px-4 py-6 sm:px-8 sm:py-8">
-            <SplitFlapText
-              words={['PRODUTOS COM PROPÓSITO', 'IDEIAS EM MOVIMENTO', 'FEITOS PARA PESSOAS']}
-              flipDuration={0.13}
-              stagger={0.018}
-              cycleDelay={4200}
-              flipsPerChar={2}
-              tileColor="#c5ff3d"
-              textColor="#090c10"
-              tileRadius={5}
-              gap="clamp(1px, .4vw, 4px)"
-              fontSize="clamp(14px, 2.1vw, 24px)"
-              padTo={23}
-              depth={0.7}
-              glare={0.08}
-              intro={false}
-            />
-          </div>
-        </section>
+        <ManifestoBanner />
         <ProjectsSection projects={projects} />
         <AboutSection principles={principles} />
         <JournalSection />

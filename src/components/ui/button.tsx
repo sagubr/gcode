@@ -8,8 +8,8 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: 'bg-primary font-bold text-[#090c10] hover:bg-primary/90 hover:text-[#090c10]',
-        outline: 'border-border bg-background hover:bg-muted hover:text-foreground',
+        default: 'button-primary font-bold',
+        outline: 'border-border bg-background transition-colors hover:bg-primary hover:text-[#090c10]',
         secondary: 'bg-secondary text-secondary-foreground hover:bg-secondary/80',
         accent: 'bg-accent text-accent-foreground hover:bg-accent/80',
         ghost: 'hover:bg-muted hover:text-foreground',
@@ -26,49 +26,16 @@ const buttonVariants = cva(
   },
 )
 
-const fillHoverBase =
-  "relative isolate overflow-hidden transition-[background-color,border-color,color] duration-300 hover:duration-[800ms] before:pointer-events-none before:absolute before:bottom-0 before:left-1/2 before:z-[-1] before:size-8 before:-translate-x-1/2 before:translate-y-1/2 before:origin-center before:scale-0 before:rounded-full before:content-[''] before:transition-transform before:duration-300 before:ease-in-out hover:border-transparent hover:before:scale-[var(--button-fill-scale,32)] hover:before:duration-[800ms] motion-reduce:transition-none motion-reduce:before:transition-none motion-reduce:hover:before:scale-0"
-
-const fillHoverVariants = {
-  default:
-    'before:bg-[#a8df31] hover:bg-transparent hover:text-[#090c10] motion-reduce:hover:bg-primary/90 motion-reduce:hover:text-[#090c10]',
-  outline:
-    'before:bg-primary hover:bg-transparent hover:text-primary-foreground motion-reduce:hover:border-border motion-reduce:hover:bg-muted motion-reduce:hover:text-foreground',
-  secondary:
-    'before:bg-secondary-foreground hover:bg-transparent hover:text-secondary motion-reduce:hover:bg-secondary/80 motion-reduce:hover:text-secondary-foreground',
-  accent:
-    'before:bg-accent-foreground hover:bg-transparent hover:text-accent motion-reduce:hover:bg-accent/80 motion-reduce:hover:text-accent-foreground',
-  ghost:
-    'before:bg-primary hover:bg-transparent hover:text-primary-foreground motion-reduce:hover:bg-muted motion-reduce:hover:text-foreground',
-  link: '',
-} as const
-
 function Button({
   className,
   variant,
   size,
-  hoverEffect,
-  onPointerEnter,
-  style,
   ...props
-}: ButtonPrimitive.Props & VariantProps<typeof buttonVariants> & { hoverEffect?: 'fill' }) {
+}: ButtonPrimitive.Props & VariantProps<typeof buttonVariants>) {
   return (
     <ButtonPrimitive
       data-slot="button"
-      onPointerEnter={(event) => {
-        onPointerEnter?.(event)
-        if (hoverEffect !== 'fill') return
-        const { width, height } = event.currentTarget.getBoundingClientRect()
-        const scale = Math.ceil(Math.hypot(width / 2, height) / 16) + 1
-        event.currentTarget.style.setProperty('--button-fill-scale', String(scale))
-      }}
-      className={cn(
-        buttonVariants({ variant, size }),
-        hoverEffect === 'fill' && fillHoverBase,
-        hoverEffect === 'fill' && fillHoverVariants[variant ?? 'default'],
-        className,
-      )}
-      style={variant === 'default' ? { ...style, color: '#090c10' } : style}
+      className={cn(buttonVariants({ variant, size }), className)}
       {...props}
     />
   )
