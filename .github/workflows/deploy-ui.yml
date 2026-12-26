@@ -1,0 +1,94 @@
+name: Deploy gcode UI
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-gcode-ui
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build
+        run: npm run build
+
+      - name: Package release
+        run: tar -czf gcode-ui-release.tar.gz -C dist .
+
+      - name: Upload release
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USERNAME }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          port: ${{ secrets.VPS_SSH_PORT || 22 }}
+          source: gcode-ui-release.tar.gz
+          target: /tmp
+
+      - name: Install release
+        uses: appleboy/ssh-action@v1.2.2
+        env:
+          UI_PATH: ${{ secrets.VPS_UI_PATH || '/opt/gcode/ui' }}
+          RELEASE_ID: ${{ github.run_id }}-${{ github.run_attempt }}
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USERNAME }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          port: ${{ secrets.VPS_SSH_PORT || 22 }}
+          envs: UI_PATH,RELEASE_ID
+          script: |
+            set -eu
+            UI_PATH="$(printf '%s' "$UI_PATH" | tr -d '\r\n')"
+            case "$UI_PATH" in
+              /*) ;;
+              *) echo "UI_PATH must be an absolute path." >&2; exit 1 ;;
+            esac
+            release_path="${UI_PATH}.release.${RELEASE_ID}"
+            previous_path="${UI_PATH}.previous.${RELEASE_ID}"
+            mkdir -p "$(dirname "$UI_PATH")" "$release_path"
+            tar -xzf /tmp/gcode-ui-release.tar.gz -C "$release_path"
+            test -s "$release_path/index.html"
+            if [ -e "$UI_PATH" ]; then mv "$UI_PATH" "$previous_path"; fi
+            if ! mv "$release_path" "$UI_PATH"; then
+              if [ -e "$previous_path" ]; then mv "$previous_path" "$UI_PATH"; fi
+              exit 1
+            fi
+            test -s "$UI_PATH/index.html"
+            rm -f /tmp/gcode-ui-release.tar.gz
+
+      - name: Smoke test published UI
+        env:
+          UI_PUBLIC_URL: ${{ secrets.UI_PUBLIC_URL }}
+        run: |
+          if [ -z "$UI_PUBLIC_URL" ] || [ "$UI_PUBLIC_URL" = "PREENCHER_DEPOIS" ]; then
+            echo "UI_PUBLIC_URL is not configured; skipping public HTTP smoke test."
+            exit 0
+          fi
+          for attempt in $(seq 1 20); do
+            if curl --fail --silent "$UI_PUBLIC_URL" >/dev/null; then exit 0; fi
+            sleep 3
+          done
+          echo "UI health check failed after deployment." >&2
+          exit 1
