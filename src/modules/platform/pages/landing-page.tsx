@@ -45,25 +45,6 @@ export function LandingPage() {
                 />{' '}
                 Estúdio independente · São Paulo, Brasil
               </p>
-              <div className="mt-7">
-                <SplitFlapText
-                  words={['PRODUTOS COM PROPÓSITO', 'IDEIAS EM MOVIMENTO', 'FEITOS PARA PESSOAS']}
-                  flipDuration={0.13}
-                  stagger={0.018}
-                  cycleDelay={4200}
-                  flipsPerChar={2}
-                  tileColor="#c8ff4a"
-                  textColor="#10150a"
-                  tileRadius={5}
-                  gap="clamp(2px, .45vw, 5px)"
-                  fontSize="clamp(12px, 1.8vw, 21px)"
-                  padTo={23}
-                  depth={0.7}
-                  glare={0.08}
-                  intro={false}
-                  className="w-full max-w-full"
-                />
-              </div>
               <h1 className="mt-5 max-w-[12ch] font-heading text-[clamp(3.5rem,7.8vw,7rem)] leading-[0.86] font-bold tracking-[-0.09em] text-pretty">
                 Construindo o <span className="text-(--coral)">próximo.</span>
               </h1>
@@ -95,6 +76,26 @@ export function LandingPage() {
               </p>
             </div>
             <LandingIllustration />
+          </div>
+        </section>
+        <section aria-label="Manifesto do estúdio" className="overflow-hidden border-y border-border bg-card/65">
+          <div className="mx-auto max-w-7xl overflow-x-auto px-4 py-6 sm:px-8 sm:py-8">
+            <SplitFlapText
+              words={['PRODUTOS COM PROPÓSITO', 'IDEIAS EM MOVIMENTO', 'FEITOS PARA PESSOAS']}
+              flipDuration={0.13}
+              stagger={0.018}
+              cycleDelay={4200}
+              flipsPerChar={2}
+              tileColor="#c5ff3d"
+              textColor="#090c10"
+              tileRadius={5}
+              gap="clamp(1px, .4vw, 4px)"
+              fontSize="clamp(14px, 2.1vw, 24px)"
+              padTo={23}
+              depth={0.7}
+              glare={0.08}
+              intro={false}
+            />
           </div>
         </section>
         <ProjectsSection projects={projects} />

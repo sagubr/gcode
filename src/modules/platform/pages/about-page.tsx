@@ -172,7 +172,7 @@ export function AboutPage() {
                 className="rounded-2xl border border-border bg-card/70 p-5 sm:p-6"
               >
                 <div
-                  className={`grid size-10 place-items-center rounded-xl ${index === 0 ? 'bg-(--coral) text-[#10150a]' : index === 1 ? 'bg-(--orange) text-[#14111c]' : 'bg-(--leaf) text-[#091518]'}`}
+                  className={`grid size-10 place-items-center rounded-xl ${index === 0 ? 'bg-(--coral) text-[#090c10]' : index === 1 ? 'bg-(--orange) text-[#14111c]' : 'bg-(--leaf) text-[#091518]'}`}
                 >
                   <Icon aria-hidden="true" className="size-5" />
                 </div>
@@ -183,10 +183,10 @@ export function AboutPage() {
           </div>
         </section>
 
-        <section className="mb-16 mt-4 overflow-hidden rounded-[1.8rem] border border-white/10 bg-[#c8ff4a] px-6 py-10 text-[#10150a] sm:px-10 sm:py-12 print:hidden">
+        <section className="mb-16 mt-4 overflow-hidden rounded-[1.8rem] border border-white/10 bg-[#c5ff3d] px-6 py-10 text-[#090c10] sm:px-10 sm:py-12 print:hidden">
           <div className="flex flex-col items-start justify-between gap-7 sm:flex-row sm:items-center">
             <div>
-              <p className="font-mono text-[10px] font-bold tracking-[.15em] text-[#10150a]/60">
+              <p className="font-mono text-[10px] font-bold tracking-[.15em] text-[#090c10]/70">
                 PRÓXIMO CAPÍTULO
               </p>
               <h2 className="mt-2 font-heading text-3xl font-bold tracking-[-.06em] sm:text-4xl">

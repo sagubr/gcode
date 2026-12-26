@@ -8,7 +8,7 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: 'bg-primary font-semibold text-primary-foreground hover:bg-primary/90',
+        default: 'bg-primary font-bold text-[#090c10] hover:bg-primary/90 hover:text-[#090c10]',
         outline: 'border-border bg-background hover:bg-muted hover:text-foreground',
         secondary: 'bg-secondary text-secondary-foreground hover:bg-secondary/80',
         accent: 'bg-accent text-accent-foreground hover:bg-accent/80',
@@ -31,7 +31,7 @@ const fillHoverBase =
 
 const fillHoverVariants = {
   default:
-    'before:bg-[#a8df31] hover:bg-transparent hover:text-primary-foreground motion-reduce:hover:bg-primary/90 motion-reduce:hover:text-primary-foreground',
+    'before:bg-[#a8df31] hover:bg-transparent hover:text-[#090c10] motion-reduce:hover:bg-primary/90 motion-reduce:hover:text-[#090c10]',
   outline:
     'before:bg-primary hover:bg-transparent hover:text-primary-foreground motion-reduce:hover:border-border motion-reduce:hover:bg-muted motion-reduce:hover:text-foreground',
   secondary:
@@ -49,6 +49,7 @@ function Button({
   size,
   hoverEffect,
   onPointerEnter,
+  style,
   ...props
 }: ButtonPrimitive.Props & VariantProps<typeof buttonVariants> & { hoverEffect?: 'fill' }) {
   return (
@@ -67,6 +68,7 @@ function Button({
         hoverEffect === 'fill' && fillHoverVariants[variant ?? 'default'],
         className,
       )}
+      style={variant === 'default' ? { ...style, color: '#090c10' } : style}
       {...props}
     />
   )

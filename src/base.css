@@ -29,26 +29,26 @@
   -webkit-font-smoothing: antialiased;
   font-optical-sizing: auto;
   font-weight: 400;
-  --ink: #f0f4f8;
-  --deep: #0a0d12;
-  --orange: #aa91ff;
-  --coral: #c8ff4a;
-  --sun: #ff9f70;
-  --leaf: #58d7df;
-  --paper: #090c11;
+  --ink: #f1f5f7;
+  --deep: #090c10;
+  --orange: #a78bfa;
+  --coral: #c5ff3d;
+  --sun: #50d9e2;
+  --leaf: #50d9e2;
+  --paper: #090c10;
   --background: var(--paper);
   --foreground: var(--ink);
-  --card: #111720;
+  --card: #111820;
   --card-foreground: var(--ink);
-  --primary: #c8ff4a;
-  --primary-foreground: #10150a;
+  --primary: #c5ff3d;
+  --primary-foreground: #090c10;
   --secondary: #18252d;
   --secondary-foreground: #d9f1f0;
   --muted: #171d27;
-  --muted-foreground: #9ca9b8;
-  --accent: #2b203b;
-  --accent-foreground: #e8dcff;
-  --line: #28313d;
+  --muted-foreground: #9aa9b5;
+  --accent: #211b30;
+  --accent-foreground: #e5dcff;
+  --line: #27323b;
 }
 
 * {
@@ -62,8 +62,8 @@ body {
   margin: 0;
   background:
     radial-gradient(ellipse at 76% 8%, rgb(88 215 223 / 10%), transparent 28rem),
-    radial-gradient(ellipse at 14% 24%, rgb(200 255 74 / 7%), transparent 27rem),
-    radial-gradient(ellipse at 90% 64%, rgb(170 145 255 / 7%), transparent 32rem), var(--background);
+    radial-gradient(ellipse at 14% 24%, rgb(197 255 61 / 7%), transparent 27rem),
+    radial-gradient(ellipse at 90% 64%, rgb(167 139 250 / 7%), transparent 32rem), var(--background);
 }
 a {
   color: inherit;

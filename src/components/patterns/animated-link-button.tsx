@@ -20,16 +20,16 @@ export function AnimatedLinkButton({
   const reduce = useReducedMotion()
   const toneClasses =
     tone === 'accent'
-      ? 'bg-[#c8ff4a] text-[#10150a] hover:bg-[#b6ee38] hover:text-[#10150a]'
+      ? 'bg-[#c5ff3d] font-bold text-[#090c10] hover:bg-[#b2e830] hover:text-[#090c10]'
       : tone === 'dark'
-        ? 'bg-[#10150a] text-[#f5f8ef]'
+        ? 'bg-[#090c10] text-[#f1f5f7]'
         : ''
   const fillTone =
     tone === 'accent'
-      ? 'before:bg-[#10150a] hover:bg-transparent hover:text-[#c8ff4a]'
+      ? 'before:bg-[#090c10] hover:bg-transparent hover:text-[#c5ff3d]'
       : tone === 'dark'
-        ? 'before:bg-[#c8ff4a] hover:bg-transparent hover:text-[#10150a]'
-        : 'before:bg-[#c8ff4a] hover:bg-transparent hover:text-[#10150a]'
+        ? 'before:bg-[#c5ff3d] hover:bg-transparent hover:text-[#090c10]'
+        : 'before:bg-[#c5ff3d] hover:bg-transparent hover:text-[#090c10]'
   const handlePointerEnter = (event: ReactPointerEvent<HTMLAnchorElement>) => {
     onPointerEnter?.(event)
     if (hoverEffect !== 'fill') return
@@ -44,7 +44,7 @@ export function AnimatedLinkButton({
       whileTap={reduce ? undefined : { scale: 0.97 }}
       transition={{ type: 'spring', stiffness: 420, damping: 24 }}
       className={cn(
-        'group/button relative isolate inline-flex min-h-12 items-center justify-center gap-2 overflow-hidden rounded-xl border border-transparent bg-primary px-5 font-semibold text-primary-foreground shadow-[0_12px_35px_-15px_rgba(200,255,74,.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+        'group/button relative isolate inline-flex min-h-12 items-center justify-center gap-2 overflow-hidden rounded-xl border border-transparent bg-primary px-5 font-bold text-[#090c10] shadow-[0_12px_35px_-15px_rgba(197,255,61,.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
         toneClasses,
         hoverEffect === 'fill' &&
           tone !== 'accent' &&
@@ -52,7 +52,7 @@ export function AnimatedLinkButton({
         className,
         hoverEffect === 'fill' && tone !== 'accent' && fillTone,
       )}
-      style={style}
+        style={tone === 'accent' ? { ...style, color: '#090c10' } : style}
       {...props}
     >
       <span className="relative z-10 inline-flex items-center justify-center gap-2">

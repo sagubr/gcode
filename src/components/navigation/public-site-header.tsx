@@ -14,7 +14,7 @@ export function PublicSiteHeader({ page = 'home' }: { page?: 'home' | 'about' })
   ]
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/[.07] bg-[#090c11]/90 shadow-[0_8px_30px_-25px_rgba(0,0,0,.9)] backdrop-blur-xl supports-[backdrop-filter]:bg-[#090c11]/75">
+    <header className="sticky top-0 z-50 border-b border-white/[.07] bg-[#090c10]/90 shadow-[0_8px_30px_-25px_rgba(0,0,0,.9)] backdrop-blur-xl supports-[backdrop-filter]:bg-[#090c10]/75">
       <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-5 px-4 sm:px-8">
         <Brand href={page === 'home' ? '#inicio' : '/#inicio'} />
         <nav
@@ -86,7 +86,7 @@ export function PublicSiteHeader({ page = 'home' }: { page?: 'home' | 'about' })
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: reduceMotion ? 0 : 0.22, ease: [0.16, 1, 0.3, 1] }}
-            className="overflow-hidden border-t border-white/[.07] bg-[#0c1016] px-4 py-2 sm:hidden"
+            className="overflow-hidden border-t border-white/[.07] bg-[#090c10] px-4 py-2 sm:hidden"
           >
             {links.map((link, index) => (
               <motion.a

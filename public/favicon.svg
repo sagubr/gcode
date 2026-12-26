@@ -1,6 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="20" fill="#123c38" />
-  <path d="M21 17v30M22 32l20-15M23 31l19 16" fill="none" stroke="#f9f7f0" stroke-linecap="round" stroke-linejoin="round" stroke-width="7" />
-  <circle cx="43" cy="17" r="5" fill="#ed7549" />
-  <circle cx="42" cy="47" r="5" fill="#f2bd53" />
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><style>
+.bg{fill:#C5FF3D}.g{stroke:#090C10}.c{fill:#090C10}
+@media (prefers-color-scheme:dark){.bg{fill:#090C10}.g{stroke:#F1F5F7}.c{fill:#C5FF3D}}</style>
+<rect class="bg" width="512" height="512" rx="112"/>
+<g transform="translate(256 256) scale(1.08) translate(-270 -272)">
+<circle class="g" cx="230" cy="226" r="96" fill="none" stroke-width="70" stroke-linecap="round" stroke-linejoin="round"/><path class="g" d="M326 130V318A96 96 0 0 1 230 414H196" fill="none" stroke-width="70" stroke-linecap="round" stroke-linejoin="round"/>
+<rect class="c" x="375" y="302" width="63" height="140" rx="14"/></g></svg>

@@ -6,7 +6,7 @@ const topics = ['Produto', 'Processo', 'Aprendizados']
 export function JournalSection() {
   const reduceMotion = useReducedMotion()
   return (
-    <section id="diario" className="scroll-mt-20 border-y border-border bg-[#0c1016]">
+    <section id="diario" className="scroll-mt-20 border-y border-border bg-[#090c10]">
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-20 sm:px-8 sm:py-24 lg:grid-cols-[.8fr_1.2fr] lg:items-center lg:gap-16">
         <motion.div
           initial={reduceMotion ? false : { opacity: 0, y: 20 }}
@@ -57,7 +57,7 @@ export function JournalSection() {
             aria-hidden="true"
             className="absolute -inset-4 rounded-[2rem] bg-[radial-gradient(ellipse_at_center,rgba(88,215,223,.11),transparent_72%)] blur-xl"
           />
-          <div className="relative overflow-hidden rounded-[1.5rem] border border-white/10 bg-[#111720] p-5 shadow-[0_28px_90px_-48px_rgba(0,0,0,.95)] sm:rounded-[1.8rem] sm:p-8">
+          <div className="relative overflow-hidden rounded-[1.5rem] border border-white/10 bg-[#111820] p-5 shadow-[0_28px_90px_-48px_rgba(0,0,0,.95)] sm:rounded-[1.8rem] sm:p-8">
             <div className="flex items-center justify-between border-b border-white/10 pb-4 font-mono text-[9px] tracking-[.14em] text-white/40">
               <span>G / FIELD NOTES</span>
               <span>NOTAS DE PROCESSO</span>

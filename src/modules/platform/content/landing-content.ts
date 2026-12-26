@@ -8,7 +8,7 @@ export const projects = [
     state: 'Em evolução',
     tone: 'mint',
     mark: 'k',
-    logo: '/kolabora-logo.svg',
+    logo: '/kolabora/kolabora-logo.svg',
     href: 'https://app-kolabora.gcode.dev.br',
   },
   {
