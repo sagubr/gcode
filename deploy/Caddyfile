@@ -1,0 +1,6 @@
+gcode.dev.br {
+    root * /opt/gcode/ui
+    encode zstd gzip
+    try_files {path} /index.html
+    file_server
+}
